@@ -5,7 +5,7 @@ public class Song {
     private int plays;
     private int likes;
     public Song(String title, Artist artist, int seconds) {
-        this.title = (title == null || title.isBlank()) ? "Intitled" : title;
+        this.title = (title == null || title.isBlank()) ? "Untitled" : title;
         this.artist = (artist == null) ? new Artist(null, null, 0) : artist;
         this.seconds = (seconds >= 1 && seconds <= 3600) ? seconds : 0;
     }
@@ -34,6 +34,21 @@ public class Song {
         likes++;
         return true;
     }
-    double likeRate()
+    double likeRate() {
+        if (plays > 0) {
+            return (double) likes / plays;
+        }
+        return 0;
+    }
+     String duration(){
+        if (seconds == 0){
+            return "-:--";
+        }
+        return String.format("%d:%02d", seconds / 60, seconds % 60);
+    }
+    @Override
+    public String toString() {
+        return title + " - " + artist.getName() + " (" + duration() + "), plays: " + plays + ", likes: " + likes;
+    }
 
 }
