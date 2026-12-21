@@ -5,6 +5,16 @@
       Requires **Java 17 or newer**. From the root folder of the project (ssignment2-playlist/):
       <p> java -cp out Main
       <p> java -cp out LabTests
+      <p> Main result </p>
+      ![Photo 1](docs/screenshots/photo_1_2026-12-21_17-26-19.jpg)
+      ![Photo 2](docs/screenshots/photo_2_2026-12-21_17-26-19.jpg)
+      ![Photo 3](docs/screenshots/photo_3_2026-12-21_17-26-19.jpg)
+      
+      <p>test results</p>
+      ![Photo 4](docs/screenshots/photo_4_2026-12-21_17-26-19.jpg)
+      ![Photo 5](docs/screenshots/photo_5_2026-12-21_17-26-19.jpg)
+      ![Photo 6](docs/screenshots/photo_6_2026-12-21_17-26-19.jpg)
+      ![Photo 7](docs/screenshots/photo_7_2026-12-21_17-26-19.jpg)
    3. Why may getArtist() return the object itself, while getSongs() must return a new array?
       Artist is immutable: all of its fields are final and it has no setters, so returning the reference directly is safe because external code cannot modify the artist's state. Playlist, on the other hand, stores its songs in a mutable array. If getSongs() returned the internal array directly, outside code could overwrite elements or insert null values, breaking the playlist's encapsulation and internal count. Returning a new copy of length count protects the internal array.
 
