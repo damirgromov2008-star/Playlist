@@ -6,10 +6,9 @@
       <p> java -cp out Main
       <p> java -cp out LabTests
       <p> Main result </p>
-      ![Photo 1](docs/screenshots/photo_1_2026-12-21_17-26-19.jpg)
-      ![Photo 2](docs/screenshots/photo_2_2026-12-21_17-26-19.jpg)
-      ![Photo 3](docs/screenshots/photo_3_2026-12-21_17-26-19.jpg)
-      
+      (docs/photo_1_2026-12-21_17-26-19.jpg)
+      (docs/photo_2_2026-12-21_17-26-19.jpg)
+      (docs/photo_3_2026-12-21_17-26-19.jpg)
       <p>test results</p>
       ![Photo 4](docs/screenshots/photo_4_2026-12-21_17-26-19.jpg)
       ![Photo 5](docs/screenshots/photo_5_2026-12-21_17-26-19.jpg)
