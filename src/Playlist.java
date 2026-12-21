@@ -13,21 +13,26 @@ public class Playlist {
         }
         this.song = new Song[capacity];
     }
-    public String getName(){
+
+    public String getName() {
         return name;
     }
-    public int getCount(){
+
+    public int getCount() {
         return count;
     }
-    public int getCapacity(){
+
+    public int getCapacity() {
         return songs.length;
     }
-    Song get(int  index){
-        if (index < 0 || index >= count){
+
+    Song get(int index) {
+        if (index < 0 || index >= count) {
             return null;
         }
         return songs[index];
     }
+
     public boolean add(Song s) {
         if (s == null || count == songs.length) {
             return false;
@@ -41,4 +46,72 @@ public class Playlist {
         count++;
         return true;
     }
+
+    public Song remove(int index) {
+        if (index < 0 || index >= count) {
+            return null;
+        }
+        Song removed = songs[index];
+        for (int i = index; i < count - 1; i++) {
+            songs[i] = songs[i + 1];
+        }
+        songs[count - 1] = null;
+        count--;
+        return removed;
+    }
+}
+
+public boolean moveUp(int index) {
+    if (index < 1 || index >= count) {
+        return false;
+    }
+    Song temp = songs[index];
+    songs[index] = songs[index - 1];
+    songs[index - 1] = temp;
+    return true;
+}
+
+public Song[] getSongs() {
+    Song[] copy = new Song[count];
+    for (int i = 0; i < count; i++) {
+        copy[i] = songs[i];
+    }
+    return copy;
+}
+public void playAll(){
+    for (int i = 0; i < count; i++ ){
+        songs[i].play();
+    }
+}
+public int totalSeconds(){
+    int Sum;
+    for (int i = 0; i < count; i++){
+        sum = sum + songs[i].getSeconds();
+    }
+    return sum;
+}
+public Song mostPlayed(){
+    if (count == 0){
+        return null;
+    }
+    Song best = songs[0];
+    for (int i = 0; i < count; i++){
+        if (songs[i].getPlays() > best.getPlays()){
+            best = songs[i];
+        }
+    }
+    return best;
+}
+@Override
+public String toString(){
+    int total = totalSecond();
+    return + name + ": " + " " + count + " / " + getCapacity() + "," + String.format("%d:%02d", total / 60, total % 60);
+}
+
+public void printReport() {
+    System.out.println(toString());
+    for (int i = 0; i < count; i++) {
+        System.out.println((i + 1) + ". " + songs[i]);
+    }
+}
 }
