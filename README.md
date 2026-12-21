@@ -5,7 +5,7 @@
 
 Requires **Java 17 or newer**. From the root folder of the project (`assignment2-playlist/`):
 
-```bash
+
 javac -d out src/*.java
 java -cp out Main
 java -cp out LabTests
